@@ -64,7 +64,7 @@ const fixtures = [
       "가벼운 운동부터 일상 속 휴식까지 함께하기 좋은 캐주얼 스웨트팬츠입니다.",
     price: 33000,
     sizes: ["M", "XL"],
-    category: "Pants",
+    category: "Sweatpants",
   },
   {
     title: "트레이닝 스웨트셔츠",
@@ -82,7 +82,7 @@ const fixtures = [
       "쌀쌀한 날 편안한 캐주얼 룩으로 즐기기 좋은 기모 스웨트팬츠입니다.",
     price: 39000,
     sizes: ["L"],
-    category: "Pants",
+    category: "Sweatpants",
   },
   {
     title: "코튼 팬츠",
@@ -100,7 +100,7 @@ const fixtures = [
       "산책과 휴식 등 여유로운 일상을 위한 편안한 분위기의 라온 스웨트팬츠입니다.",
     price: 31500,
     sizes: ["XL"],
-    category: "Pants",
+    category: "Sweatpants",
   },
 ]
 
