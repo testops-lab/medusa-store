@@ -1,6 +1,6 @@
 export const DEFAULT_COUNTRY_CODE = "kr"
 
-export functiogetStorefrontPath(path: string, countryCode?: string | null) {
+export function getStorefrontPath(path: string, countryCode?: string | null) {
   const country = countryCode?.toLowerCase() || DEFAULT_COUNTRY_CODE
   const pathname = path.startsWith("/") ? path : `/${path}`
 
