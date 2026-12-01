@@ -42,6 +42,17 @@
 
 A production-ready monorepo starter for direct-to-consumer ecommerce stores powered by Medusa and Next.js. Includes a fully featured storefront with product browsing, cart, checkout, customer accounts, and order management.
 
+## Git hooks
+
+Install [pre-commit](https://pre-commit.com/) and the project dependencies, then enable the hooks:
+
+```bash
+pnpm install
+pre-commit install --hook-type pre-commit --hook-type commit-msg
+```
+
+Staged TypeScript files are formatted with Prettier, checked with the app's ESLint configuration, and typechecked in their app. Formatting or lint fixes stop the commit so you can review and stage the changes. The commit message hook prefixes messages with the uppercase branch name, except on `main` and `staging-release`.
+
 ## Features
 
 - All of [Medusa's commerce features](https://docs.medusajs.com/resources/commerce-modules)

@@ -6,6 +6,7 @@ import { Configure, InstantSearch } from "react-instantsearch"
 import { PRODUCT_INDEX_NAME, searchClient } from "@lib/search-client"
 import StoreHits from "@modules/store/components/store-hits"
 import StoreRefinements from "@modules/store/components/store-refinements"
+import { DEFAULT_STORE_SORT } from "@modules/store/components/store-refinements/attributes"
 import StoreSearchBox from "@modules/store/components/store-search-box"
 
 const PRODUCT_LIMIT = 12
@@ -13,14 +14,34 @@ const PRODUCT_LIMIT = 12
 const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
   return (
     <div className="py-6 content-container" data-testid="category-container">
-      <div className="mb-8 text-2xl-semi">
-      </div>
+      <div className="mb-8 text-2xl-semi"></div>
 
       <div className="flex flex-col small:flex-row small:items-start">
         <InstantSearch
           indexName={PRODUCT_INDEX_NAME}
           searchClient={searchClient as unknown as SearchClient}
-          routing
+          routing={{
+            stateMapping: {
+              stateToRoute: (uiState) => {
+                const productState = { ...uiState[PRODUCT_INDEX_NAME] }
+                delete productState.configure
+
+                return {
+                  ...uiState,
+                  [PRODUCT_INDEX_NAME]: productState,
+                }
+              },
+              routeToState: (routeState) => ({
+                ...routeState,
+                [PRODUCT_INDEX_NAME]: {
+                  ...routeState[PRODUCT_INDEX_NAME],
+                  sortBy:
+                    routeState[PRODUCT_INDEX_NAME]?.sortBy ??
+                    DEFAULT_STORE_SORT,
+                },
+              }),
+            },
+          }}
           future={{ preserveSharedStateOnUnmount: true }}
         >
           <Configure hitsPerPage={PRODUCT_LIMIT} />

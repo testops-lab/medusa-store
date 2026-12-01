@@ -3,8 +3,13 @@ import Medusa, { FetchArgs, FetchInput } from "@medusajs/js-sdk"
 
 const MEDUSA_BACKEND_URL =
   typeof window === "undefined"
-    ? process.env.MEDUSA_BACKEND_URL
+    ? (process.env.MEDUSA_BACKEND_URL ??
+      process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL)
     : process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
+
+if (!MEDUSA_BACKEND_URL) {
+  throw new Error("Medusa backend URL is not configured")
+}
 
 export const sdk = new Medusa({
   baseUrl: MEDUSA_BACKEND_URL,

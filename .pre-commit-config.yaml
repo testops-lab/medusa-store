@@ -1,0 +1,57 @@
+minimum_pre_commit_version: "3.2.0"
+default_stages: [pre-commit]
+default_install_hook_types: [pre-commit, commit-msg]
+fail_fast: false
+
+repos:
+  - repo: local
+    hooks:
+      - id: branch-commit-prefix
+        name: Prefix commit message with uppercase branch name
+        language: system
+        entry: node scripts/branch-commit-prefix.mjs
+        stages: [commit-msg]
+        always_run: true
+        require_serial: true
+
+      - id: prettier
+        name: Prettier (auto-format; changes block commit)
+        language: system
+        entry: node node_modules/prettier/bin/prettier.cjs
+        args: [--write, --]
+        files: '\.(ts|tsx|mts|cts)$'
+        types: [file]
+        require_serial: true
+
+      - id: backend-eslint
+        name: Backend ESLint (auto-fix)
+        language: system
+        entry: node node_modules/eslint/bin/eslint.js
+        args: [--fix, --max-warnings=0, --]
+        files: '^apps/backend/.*\.(ts|tsx|mts|cts)$'
+        types: [file]
+        require_serial: true
+
+      - id: storefront-eslint
+        name: Storefront ESLint (auto-fix)
+        language: system
+        entry: scripts/storefront-eslint.sh
+        files: '^apps/storefront/.*\.(ts|tsx|mts|cts)$'
+        types: [file]
+        require_serial: true
+
+      - id: backend-typecheck
+        name: Backend TypeScript typecheck
+        language: system
+        entry: node apps/backend/node_modules/typescript/bin/tsc --project apps/backend/tsconfig.json --noEmit --incremental false
+        files: '^apps/backend/.*\.(ts|tsx|mts|cts)$'
+        pass_filenames: false
+        require_serial: true
+
+      - id: storefront-typecheck
+        name: Storefront TypeScript typecheck
+        language: system
+        entry: node apps/storefront/node_modules/typescript/bin/tsc --project apps/storefront/tsconfig.json --noEmit --incremental false
+        files: '^apps/storefront/.*\.(ts|tsx|mts|cts)$'
+        pass_filenames: false
+        require_serial: true
