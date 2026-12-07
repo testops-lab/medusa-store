@@ -21,6 +21,7 @@ RUN --mount=type=secret,id=backend_env,target=/server/apps/backend/.env,required
 
 WORKDIR /server/apps/backend/.medusa/server
 
+COPY openapi.yaml ./openapi.yaml
 COPY apps/backend/static ./static
 
 RUN ln -s ../../node_modules node_modules \
