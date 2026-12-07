@@ -45463,7 +45463,31 @@ components:
               type: array
               description: The list of products.
               items:
-                $ref: '#/components/schemas/StoreProduct'
+                allOf:
+                  - $ref: '#/components/schemas/StoreProduct'
+                  - type: object
+                    required: [categories]
+                    properties:
+                      categories:
+                        type: array
+                        description: Categories assigned to the product. Empty if none are assigned.
+                        items:
+                          type: object
+                          additionalProperties: false
+                          required: [id, name, is_active, is_internal]
+                          properties:
+                            id:
+                              type: string
+                              example: pcat_123
+                            name:
+                              type: string
+                              example: Pants
+                            is_active:
+                              type: boolean
+                              example: true
+                            is_internal:
+                              type: boolean
+                              example: false
     StoreProductOption:
       type: object
       description: The product option's details.
